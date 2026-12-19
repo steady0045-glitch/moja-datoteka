@@ -18,10 +18,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{max-width:760px;margin:auto;padding:20px 17px 28px}
 header{display:flex;align-items:center;justify-content:space-between;padding:9px 2px 28px}
 .brand{display:flex;align-items:center;gap:14px;position:relative}
-.mark{width:44px;height:44px;border:1px solid #9d8757;border-radius:14px;display:grid;place-items:center;color:var(--gold);background:linear-gradient(145deg,#27333c,#111920);box-shadow:0 6px 20px #0005;flex-shrink:0;z-index:2}
+.mark{width:48px;height:48px;border:1px solid #9d8757;border-radius:14px;display:grid;place-items:center;color:var(--gold);background:linear-gradient(145deg,#27333c,#111920);box-shadow:0 6px 20px #0005;flex-shrink:0;z-index:2;overflow:hidden}
+.mark-chars{display:flex;gap:1px;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums;text-shadow:0 0 10px #d7b77855}
+.mark-chars i{font-style:normal;display:block;min-width:.62em;text-align:center;transition:opacity .12s,transform .12s}
+.mark-chars i.scr{opacity:.55;transform:translateY(-1px);color:var(--gold)}
+.mark-chars i:empty{display:none}
+.mark-chars.long{font-size:14px;letter-spacing:0}
 .brand-text{position:relative;min-height:64px;display:flex;flex-direction:column;justify-content:center}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.7px;text-transform:uppercase;margin-bottom:4px;opacity:0;animation:fadeLabel 0.7s ease 3.8s forwards}
-.title-wrap{position:relative;display:inline-block;min-height:56px;padding-right:30px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.7px;text-transform:uppercase;margin-bottom:4px;opacity:0;animation:fadeLabel 0.7s ease 4.4s forwards}
+.title-wrap{position:relative;display:inline-block;min-height:56px;padding-bottom:8px}
 .title-stack{display:flex;flex-direction:column;line-height:1.05}
 .title-line{font-family:'Caveat',cursive;font-weight:600;margin:0;display:flex;overflow:visible}
 .title-line.moja{font-size:26px;color:#c5d0d8;letter-spacing:1.5px}
@@ -40,6 +45,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 .title-line.datoteka .letter:nth-child(5){animation-delay:2.55s}
 .title-line.datoteka .letter:nth-child(6){animation-delay:2.80s}
 .title-line.datoteka .letter:nth-child(7){animation-delay:3.05s}
+.title-line.datoteka .letter:nth-child(8){animation-delay:3.30s}
 @keyframes writeLetter{
   0%{opacity:0;transform:translateY(10px) scale(0.92)}
   55%{opacity:1;transform:translateY(-1px) scale(1.03)}
@@ -47,40 +53,18 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 }
 @keyframes fadeLabel{to{opacity:1}}
 
-/* Pencil – writes then parks to the right without covering text */
-.pencil{
-  position:absolute;
-  width:24px;height:24px;
-  left:0;top:8px;
-  opacity:0;
-  z-index:5;
-  pointer-events:none;
-  filter:drop-shadow(0 2px 4px #0008);
-  transform-origin:center bottom;
-}
-.pencil.animate{animation:pencilWrite 3.6s cubic-bezier(0.35,0.1,0.25,1) 0.2s forwards}
-@keyframes pencilWrite{
-  0%{opacity:0;left:-12px;top:6px;transform:rotate(-30deg) scale(0.65)}
-  6%{opacity:1;transform:rotate(-18deg) scale(1)}
-  /* Write Моја */
-  12%{left:4%;top:4px;transform:rotate(-12deg)}
-  20%{left:18%;top:2px;transform:rotate(-8deg)}
-  28%{left:32%;top:5px;transform:rotate(-14deg)}
-  36%{left:48%;top:3px;transform:rotate(-6deg)}
-  /* Move down to Датотека */
-  42%{left:52%;top:28px;transform:rotate(-20deg)}
-  48%{left:8%;top:30px;transform:rotate(-15deg)}
-  56%{left:22%;top:28px;transform:rotate(-9deg)}
-  64%{left:38%;top:32px;transform:rotate(-13deg)}
-  72%{left:55%;top:29px;transform:rotate(-7deg)}
-  80%{left:72%;top:31px;transform:rotate(-11deg)}
-  88%{left:88%;top:30px;transform:rotate(-5deg)}
-  /* Park just after the last letter „а“, without covering it */
-  96%{opacity:1;left:96%;top:28px;transform:rotate(8deg) scale(0.92)}
-  100%{opacity:1;left:97%;top:27px;transform:rotate(12deg) scale(0.9)}
-}
-
-.today{font-size:11px;color:var(--muted);text-align:right;line-height:1.6}
+/* Молив: пишува, ја подвлекува „Датотека“ и се паркира кај иконата (значка) */
+.pencil{position:absolute;left:0;top:0;width:26px;height:26px;opacity:0;z-index:6;pointer-events:none;border-radius:50%;display:grid;place-items:center;border:1px solid transparent;background:transparent;transition:background .4s ease,border-color .4s ease,box-shadow .4s ease;will-change:transform,opacity}
+.pencil svg{width:26px;height:26px;overflow:visible;filter:drop-shadow(0 2px 3px #0008);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.pencil.parked{opacity:1;background:linear-gradient(145deg,#2b3943,#141d25);border-color:#a88e5b;box-shadow:0 4px 12px #0007,0 0 0 3px #101820}
+.pencil.parked svg{transform:scale(.62);filter:none}
+.underline{position:absolute;left:0;bottom:-7px;width:100%;height:10px;overflow:visible;pointer-events:none}
+.underline path{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.95;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #d7b77855)}
+.underline.draw path{animation:drawLine .85s cubic-bezier(.45,.1,.25,1) forwards}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.title-line .letter{animation:none;opacity:1;transform:none}.brand small{animation:none;opacity:1}.underline path{stroke-dashoffset:0}.underline.draw path{animation:none}}
+.today{font-size:11px;color:var(--muted);text-align:right;line-height:1.5}
+.clock{font-size:15px;font-weight:600;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:0.5px;margin-bottom:2px}
 .page{display:none;animation:fade .28s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
 .hero{border:1px solid #66583e;background:linear-gradient(120deg,#29343a,#19232c 60%,#26323a);border-radius:22px;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}
@@ -92,7 +76,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 .tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#101820ed;backdrop-filter:blur(18px);border-top:1px solid #2a3946}
 .tabbar{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tab{border:0;background:transparent;color:#84939e;padding:8px 4px 5px;border-radius:13px;font-size:10px;display:grid;justify-items:center;gap:5px}.tab svg{width:20px;height:20px}.tab.active{color:var(--gold2);background:#26323b}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.pill{border:1px solid var(--line);background:#18232d;color:var(--muted);padding:9px 13px;border-radius:12px;font-size:11px}.pill.active{border-color:#927d52;color:var(--gold2);background:#302d26}
-.primary{border:1px solid #a88e5b;background:linear-gradient(135deg,#e0c58e,#b99a62);color:#18212a;padding:10px 14px;border-radius:12px;font-weight:700;font-size:12px}.secondary{border:1px solid var(--line);background:#1a252f;color:var(--text);padding:10px 14px;border-radius:12px;font-size:12px}
+.primary{border:1px solid #a88e5b;background:linear-gradient(135deg,#e0c58e,#b99a62);color:#18212a;padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;min-width:42px;text-align:center}
+.secondary{border:1px solid var(--line);background:#1a252f;color:var(--text);padding:10px 14px;border-radius:12px;font-size:12px}
 .panel{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
 .empty{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px;line-height:1.6;background:#16212b;border:1px dashed var(--line);border-radius:15px}
 .modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:flex-end;justify-content:center;padding:12px;backdrop-filter:blur(4px)}.modal.open{display:flex}
@@ -100,6 +85,12 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 .actions{display:flex;gap:8px;margin-top:17px}.actions button{flex:1}.danger{color:#e9a29a;border-color:#70423e;background:#342322}
 .notice{font-size:11px;color:var(--muted);line-height:1.6;margin:14px 2px}.vehicle-top{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:linear-gradient(130deg,#283640,#18232d);border:1px solid #48545a;border-radius:18px;padding:17px}.vehicle-top h2{font-size:18px;margin:0 0 5px}.vehicle-top p{font-size:11px;color:var(--muted);margin:0}.vehicle-symbol{font-size:29px;color:var(--gold)}
 .field{margin-bottom:12px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;letter-spacing:.3px}.field input,.field select,.field textarea{width:100%;background:#0f171f;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#927d52}.field textarea{min-height:80px;resize:vertical}
+.iconbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#1a252f;color:var(--gold2);display:grid;place-items:center;flex:none;padding:0;transition:background .15s,border-color .15s,transform .1s}
+.iconbtn svg{width:16px;height:16px}.iconbtn:hover{background:#26323b;border-color:#927d52}.iconbtn:active{transform:scale(.93)}.iconbtn.del{color:#e9a29a}.iconbtn.del:hover{border-color:#70423e;background:#342322}
+.iconbtn:focus-visible,.primary:focus-visible,.tab:focus-visible,.pill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.item .iconbtn+.iconbtn{margin-left:-4px}.item .due{margin-right:2px}
+.primary.add{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:12px;min-width:0}.primary.add svg{width:18px;height:18px}
+.vehicle-top .iconbtn{width:40px;height:40px;border-radius:12px;color:var(--gold)}.vehicle-top .iconbtn svg{width:18px;height:18px}
 .docgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:430px){
   .app{padding:16px 13px 24px}
@@ -113,9 +104,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 <div class="app">
 <header>
   <div class="brand">
-    <div class="mark">
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v18H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 5h11M9 8h6M9 12h6M9 16h4"/></svg>
-    </div>
+    <div class="mark" id="mark" title="Моја Датотека" aria-label="Моја Датотека"><span class="mark-chars" id="markChars" aria-hidden="true"><i>М</i><i>Д</i><i></i></span></div>
     <div class="brand-text">
       <small>PERSONAL ORGANIZER</small>
       <div class="title-wrap">
@@ -127,19 +116,12 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
             <span class="letter">Д</span><span class="letter">а</span><span class="letter">т</span><span class="letter">о</span><span class="letter">т</span><span class="letter">е</span><span class="letter">к</span><span class="letter">а</span>
           </div>
         </div>
-        <!-- Pencil -->
-        <div class="pencil" id="pencil">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#d7b778" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
-            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
-            <path d="M2 2l7.586 7.586"/>
-            <circle cx="11" cy="11" r="1.2" fill="#d7b778"/>
-          </svg>
-        </div>
+        <svg class="underline" id="underline" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6.5C30 2.5 70 8.5 110 4.8S175 5.5 198 3.2"/></svg>
       </div>
     </div>
+    <div class="pencil" id="pencil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#d7b778" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 18.5 3 21l2.5-4.5z"/><path d="M14.5 5.5l3 3"/></svg></div>
   </div>
-  <div class="today" id="today"></div>
+  <div class="today"><div class="clock" id="clock">--:--</div><div id="today"></div></div>
 </header>
 
 <section class="page active" id="home">
@@ -157,7 +139,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 <section class="page" id="documents">
   <div class="section-head">
     <div><p class="eyebrow">Архива и рокови</p><h3>Документи</h3></div>
-    <button class="primary" onclick="openDoc()">＋ Додај</button>
+    <button class="primary add" onclick="openDoc()" title="Додај документ" aria-label="Додај документ"><span data-ico="plus"></span></button>
   </div>
   <div class="toolbar">
     <button class="pill active" id="personalTab" onclick="setDocGroup('personal')">Лични</button>
@@ -176,23 +158,22 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 <section class="page" id="car">
   <div class="section-head">
     <div><p class="eyebrow">Возило и одржување</p><h3>Автомобил</h3></div>
-    <button class="secondary" onclick="openVehicle()">⚙ Податоци</button>
   </div>
   <div class="vehicle-top">
     <div>
       <h2 id="vehicleName">Hyundai ix35</h2>
       <p id="vehicleInfo">1.7 CRDi · 2012 · 2WD</p>
     </div>
-    <div class="vehicle-symbol">✧</div>
+    <button class="iconbtn" onclick="openVehicle()" title="Измени податоци за возилото" aria-label="Измени податоци за возилото"><span data-ico="edit"></span></button>
   </div>
   <div class="section-head">
     <h3>Рокови и обврски</h3>
-    <button class="primary" onclick="openCarTask()">＋ Рок</button>
+    <button class="primary add" onclick="openCarTask()" title="Додај рок" aria-label="Додај рок"><span data-ico="plus"></span></button>
   </div>
   <div id="carTasks" class="list"></div>
   <div class="section-head">
     <h3>Сервисна историја</h3>
-    <button class="primary" onclick="openService()">＋ Сервис</button>
+    <button class="primary add" onclick="openService()" title="Додај сервис" aria-label="Додај сервис"><span data-ico="plus"></span></button>
   </div>
   <div id="serviceList" class="list"></div>
   <p class="notice">Запишувајте километража, извршена работа, датум и цена. Историјата останува достапна за следните сервиси.</p>
@@ -225,13 +206,98 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 
 <script>
 const $=id=>document.getElementById(id);
+const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PLUS=SVG('<path d="M12 5v14M5 12h14"/>');
+const EDIT=SVG('<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 18.5 3 21l2.5-4.5z"/><path d="M14.5 5.5l3 3"/>');
+const TRASH=SVG('<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>');
+document.querySelectorAll('[data-ico]').forEach(el=>{el.outerHTML={plus:PLUS,edit:EDIT}[el.dataset.ico]||''});
 const today=new Date();
 $('today').innerHTML=today.toLocaleDateString('mk-MK',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+function updateClock(){
+  const n=new Date();
+  $('clock').textContent=n.toLocaleTimeString('mk-MK',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+updateClock();
+setInterval(updateClock,1000);
 
 // Title animation trigger
-requestAnimationFrame(()=>{
-  $('pencil').classList.add('animate');
-});
+// Квадрат: броеви и букви што се менуваат (декодирање) – се смируваат на збор, па повторно се мешаат
+(function(){
+  const box=$('markChars'),cells=[...box.children];
+  const pool='0123456789АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШ';
+  const words=['МД','26','ДОК','12','АВТО','07','№1','СЕРВИС','31','РОК'];
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let wi=0;
+  function setWord(w){const ch=[...w];box.classList.toggle('long',ch.length>3);
+    while(box.children.length<ch.length){box.appendChild(document.createElement('i'))}
+    return ch}
+  function show(w){const ch=setWord(w),all=[...box.children];all.forEach((c,i)=>{c.textContent=ch[i]||'';c.classList.remove('scr')})}
+  if(reduce){show('МД');return}
+  function run(){
+    wi=(wi+1)%words.length;const target=[...words[wi]];const all=setWord(words[wi])&&[...box.children];
+    box.classList.toggle('long',target.length>3);
+    const n=Math.max(target.length,all.filter(c=>c.textContent).length);
+    let tick=0;const total=14;
+    const iv=setInterval(()=>{
+      tick++;
+      all.forEach((c,i)=>{
+        if(i>=target.length){c.textContent='';return}
+        const settleAt=8+i*2;
+        if(tick>=settleAt){c.textContent=target[i];c.classList.remove('scr')}
+        else{c.textContent=pool[Math.floor(Math.random()*pool.length)];c.classList.add('scr')}
+      });
+      if(tick>=total+target.length*2){clearInterval(iv);setTimeout(run,1700)}
+    },70);
+  }
+  show('МД');setTimeout(run,1800);
+})();
+function runTitleAnimation(){
+  const pen=$('pencil'),brand=document.querySelector('.brand'),wrap=document.querySelector('.title-wrap'),mark=$('mark'),ul=$('underline');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const R=(el)=>el.getBoundingClientRect();
+  const B=()=>R(brand);
+  // Крајна позиција: значка на долниот десен агол на иконата
+  const parkPose=()=>{const m=R(mark),b=B();return `translate(${m.right-b.left-3-13}px,${m.bottom-b.top-3-13}px) rotate(0deg) scale(1)`};
+  const park=()=>{pen.style.transform=parkPose();pen.classList.add('parked')};
+  if(reduce||!pen.animate){ul.classList.add('draw');park();addEventListener('resize',park);return}
+  // молив: врвот е долу-лево во иконата (2.5,21.5 од 24) → поза според врвот
+  const V=[-10.3,10.3];
+  const pose=(x,y,deg)=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);const cx=x-(V[0]*c-V[1]*s),cy=y-(V[0]*s+V[1]*c);return `translate(${cx-13}px,${cy-13}px) rotate(${deg}deg) scale(1)`};
+  const b=B(),w=R(wrap);
+  const letters=[...document.querySelectorAll('.title-line .letter')];
+  // позиции преку offset* (не се засегнати од почетните transform-анимации на буквите)
+  const wl=w.left-b.left,wt=w.top-b.top;
+  const pts=letters.map((el,i)=>({x:wl+el.offsetLeft+el.offsetWidth-1,y:wt+el.offsetTop+el.offsetHeight*0.78,i}));
+  const T=5800,kf=[];
+  const add=(t,x,y,deg,op=1)=>kf.push({offset:Math.min(1,t/T),transform:pose(x,y,deg),opacity:op});
+  const first=pts[0];
+  add(0,first.x-30,first.y-26,-30,0);
+  add(300,first.x-14,first.y-6,-22,1);
+  const mojaN=4;
+  pts.forEach((p,i)=>{
+    const start=i<mojaN?400+250*i:1550+250*(i-mojaN);
+    if(i===mojaN)add(1650,p.x-26,p.y-12,-18);
+    add(start+330,p.x,p.y+(i%2?1:-2),-14+(i%3)*5);
+  });
+  const ulL=w.left-b.left,ulR=w.right-b.left;
+  const ulYy=R(ul).top-b.top+5;
+  add(3800,ulL+2,ulYy+1,-16);
+  add(3850,ulL+2,ulYy+1,-16);
+  add(4300,(ulL+ulR)/2,ulYy+2,-10);
+  add(4700,ulR-2,ulYy-1,-6);
+  // до значката
+  kf.push({offset:4750/T,transform:pose(ulR+8,ulYy-8,0),opacity:1});
+  kf.push({offset:1,transform:parkPose(),opacity:1});
+  ul.getBoundingClientRect();
+  const la=document.querySelector('.title-line .letter').getAnimations()[0];
+  const elapsed=la?Number(la.currentTime)||0:0;
+  setTimeout(()=>ul.classList.add('draw'),Math.max(0,3850-elapsed));
+  const anim=pen.animate(kf,{duration:T,easing:'cubic-bezier(.4,.1,.3,1)',fill:'forwards'});
+  anim.currentTime=elapsed;
+  anim.onfinish=()=>{park();try{anim.cancel()}catch(e){}};
+  addEventListener('resize',()=>{if(pen.classList.contains('parked'))park()});
+}
+(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>requestAnimationFrame(runTitleAnimation));
 
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=()=>{localStorage.setItem('mf_docs',JSON.stringify(docs));localStorage.setItem('mf_tasks',JSON.stringify(tasks));localStorage.setItem('mf_services',JSON.stringify(services));localStorage.setItem('mf_vehicle',JSON.stringify(vehicle))};
@@ -291,6 +357,7 @@ function renderHome(){
           <span>${esc(x.sub)} · ${fmt(x.date)}</span>
         </div>
         ${dueLabel(x.date)}
+        <button class="iconbtn" onclick="${x.type==='doc'?'editDoc':'editTask'}('${x.id}')" title="Измени" aria-label="Измени">${EDIT}</button>
       </div>`).join('')
     :'<div class="empty">Сè уште нема внесени рокови.<br>Додајте документ или автомобилска обврска.</div>';
 }
@@ -308,8 +375,8 @@ function renderDocs(){
           <span>${esc(x.owner||'—')} · ${fmt(x.expiry)}</span>
         </div>
         ${dueLabel(x.expiry)}
-        <button class="secondary" style="padding:6px 9px;font-size:11px;margin-left:6px" onclick="editDoc('${x.id}')">✎</button>
-        <button class="secondary" style="padding:6px 9px;font-size:11px" onclick="delDoc('${x.id}')">✕</button>
+        <button class="iconbtn" onclick="editDoc('${x.id}')" title="Измени" aria-label="Измени">${EDIT}</button>
+        <button class="iconbtn del" onclick="delDoc('${x.id}')" title="Избриши" aria-label="Избриши">${TRASH}</button>
       </div>`).join('')
     :'<div class="empty">Нема записи во оваа група.</div>';
 }
@@ -327,7 +394,8 @@ function renderCar(){
           <span>${fmt(x.date)}${x.note?' · '+esc(x.note):''}</span>
         </div>
         ${dueLabel(x.date)}
-        <button class="secondary" style="padding:6px 9px;font-size:11px" onclick="delTask('${x.id}')">✕</button>
+        <button class="iconbtn" onclick="editTask('${x.id}')" title="Измени" aria-label="Измени">${EDIT}</button>
+        <button class="iconbtn del" onclick="delTask('${x.id}')" title="Избриши" aria-label="Избриши">${TRASH}</button>
       </div>`).join('')
     :'<div class="empty">Нема автомобилски рокови.</div>';
 
@@ -340,12 +408,15 @@ function renderCar(){
           <span>${fmt(x.date)}${x.km?' · '+x.km+' km':''}${x.cost?' · '+x.cost+' ден.':''}</span>
           ${x.note?`<span style="margin-top:3px">${esc(x.note)}</span>`:''}
         </div>
-        <button class="secondary" style="padding:6px 9px;font-size:11px" onclick="delService('${x.id}')">✕</button>
+        <button class="iconbtn" onclick="editService('${x.id}')" title="Измени" aria-label="Измени">${EDIT}</button>
+        <button class="iconbtn del" onclick="delService('${x.id}')" title="Избриши" aria-label="Избриши">${TRASH}</button>
       </div>`).join('')
     :'<div class="empty">Нема сервисни записи.</div>';
 }
 
-function show(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.add('open')}
+function show(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.add('open');setTimeout(()=>{const f=$('modalBody').querySelector('input,select,textarea');if(f&&matchMedia('(pointer:fine)').matches)f.focus()},60)}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('open'))closeModal()});
 function closeModal(){$('modal').classList.remove('open');editing=null}
 function field(label,name,type='text',val='',ph=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(val)}" placeholder="${ph}"></div>`}
 function val(n){const el=document.querySelector(`[name="${n}"]`);return el?el.value.trim():''}
@@ -378,39 +449,47 @@ function saveDoc(){
 function editDoc(id){openDoc(id)}
 function delDoc(id){if(confirm('Да се избрише документот?')){docs=docs.filter(x=>x.id!==id);save();render()}}
 
-function openCarTask(){
-  show('Нов автомобилски рок',`
-    ${field('Назив на обврска','name','text','','Регистрација, осигурување, технички преглед...')}
-    ${field('Датум / рок','date','date')}
-    ${field('Потсетник или забелешка','note','text','','По избор')}
+function openCarTask(id){
+  editing=id||null;
+  let t=id?tasks.find(x=>x.id===id):{name:'',date:'',note:''};
+  show(id?'Измени рок':'Нов автомобилски рок',`
+    ${field('Назив на обврска','name','text',t.name,'Регистрација, осигурување, технички преглед...')}
+    ${field('Датум / рок','date','date',t.date||'')}
+    ${field('Потсетник или забелешка','note','text',t.note||'','По избор')}
     <div class="actions">
       <button class="primary" onclick="saveTask()">Зачувај</button>
       <button class="secondary" onclick="closeModal()">Откажи</button>
     </div>`);
 }
+function editTask(id){openCarTask(id)}
 function saveTask(){
-  let x={id:crypto.randomUUID(),name:val('name'),date:val('date'),note:val('note')};
+  let x={id:editing||crypto.randomUUID(),name:val('name'),date:val('date'),note:val('note')};
   if(!x.name){alert('Внесете назив.');return}
-  tasks.push(x);save();closeModal();render();
+  if(editing){let i=tasks.findIndex(t=>t.id===editing);if(i>=0)tasks[i]=x}else tasks.push(x);
+  save();closeModal();render();
 }
 function delTask(id){if(confirm('Да се избрише рокот?')){tasks=tasks.filter(x=>x.id!==id);save();render()}}
 
-function openService(){
-  show('Нов сервисен запис',`
-    ${field('Извршена работа','name','text','','На пр. Масло и филтри')}
-    ${field('Датум','date','date')}
-    ${field('Километража','km','number',vehicle.km||'')}
-    ${field('Цена (денари)','cost','number')}
-    <div class="field"><label>Забелешка</label><textarea name="note" placeholder="Делови, мајстор, следна препорака..."></textarea></div>
+function openService(id){
+  editing=id||null;
+  let s=id?services.find(x=>x.id===id):{name:'',date:'',km:vehicle.km||'',cost:'',note:''};
+  show(id?'Измени сервис':'Нов сервисен запис',`
+    ${field('Извршена работа','name','text',s.name,'На пр. Масло и филтри')}
+    ${field('Датум','date','date',s.date||'')}
+    ${field('Километража','km','number',s.km||'')}
+    ${field('Цена (денари)','cost','number',s.cost||'')}
+    <div class="field"><label>Забелешка</label><textarea name="note" placeholder="Делови, мајстор, следна препорака...">${esc(s.note||'')}</textarea></div>
     <div class="actions">
       <button class="primary" onclick="saveService()">Зачувај</button>
       <button class="secondary" onclick="closeModal()">Откажи</button>
     </div>`);
 }
+function editService(id){openService(id)}
 function saveService(){
-  let x={id:crypto.randomUUID(),name:val('name'),date:val('date'),km:val('km'),cost:val('cost'),note:val('note')};
+  let x={id:editing||crypto.randomUUID(),name:val('name'),date:val('date'),km:val('km'),cost:val('cost'),note:val('note')};
   if(!x.name){alert('Внесете извршена работа.');return}
-  services.push(x);if(x.km)vehicle.km=x.km;save();closeModal();render();
+  if(editing){let i=services.findIndex(s=>s.id===editing);if(i>=0)services[i]=x}else services.push(x);
+  if(x.km)vehicle.km=x.km;save();closeModal();render();
 }
 function delService(id){if(confirm('Да се избрише сервисниот запис?')){services=services.filter(x=>x.id!==id);save();render()}}
 
