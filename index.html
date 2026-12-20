@@ -18,12 +18,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{max-width:760px;margin:auto;padding:20px 17px 28px}
 header{display:flex;align-items:center;justify-content:space-between;padding:9px 2px 28px}
 .brand{display:flex;align-items:center;gap:14px;position:relative}
-.mark{width:48px;height:48px;border:1px solid #9d8757;border-radius:14px;display:grid;place-items:center;color:var(--gold);background:linear-gradient(145deg,#27333c,#111920);box-shadow:0 6px 20px #0005;flex-shrink:0;z-index:2;overflow:hidden}
-.mark-chars{display:flex;gap:1px;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums;text-shadow:0 0 10px #d7b77855}
-.mark-chars i{font-style:normal;display:block;min-width:.62em;text-align:center;transition:opacity .12s,transform .12s}
-.mark-chars i.scr{opacity:.55;transform:translateY(-1px);color:var(--gold)}
-.mark-chars i:empty{display:none}
-.mark-chars.long{font-size:14px;letter-spacing:0}
+.mark{width:72px;height:72px;margin:-8px -2px -8px -10px;display:block;flex-shrink:0;z-index:2;background:none;border:0;overflow:visible}
+.mark svg{width:100%;height:100%;display:block;overflow:visible}
+.mark .rows-base{color:#6c7d8a}
+.mark .rows-mag{color:var(--gold2)}
+.mark .glass{fill:#9bbbd2;fill-opacity:.14}
+.mark .ring{fill:none;stroke:var(--gold);stroke-width:2.6}
+.mark .handle{stroke:#b99a62;stroke-width:4.6;stroke-linecap:round}
+.mark .shine{fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:1.6;stroke-linecap:round}
 .brand-text{position:relative;min-height:64px;display:flex;flex-direction:column;justify-content:center}
 .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.7px;text-transform:uppercase;margin-bottom:4px;opacity:0;animation:fadeLabel 0.7s ease 4.4s forwards}
 .title-wrap{position:relative;display:inline-block;min-height:56px;padding-bottom:8px}
@@ -92,6 +94,40 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 .primary.add{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:12px;min-width:0}.primary.add svg{width:18px;height:18px}
 .vehicle-top .iconbtn{width:40px;height:40px;border-radius:12px;color:var(--gold)}.vehicle-top .iconbtn svg{width:18px;height:18px}
 .docgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Задачи на денот */
+.tasks{padding:14px}
+.daynav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.daylabel{flex:1;background:none;border:0;color:var(--text);display:grid;gap:2px;padding:4px;border-radius:10px;text-align:center}
+.daylabel b{font-size:14px;font-weight:600;text-transform:capitalize}.daylabel span{font-size:11px;color:var(--muted)}
+.addrow,.subadd{display:flex;gap:8px;align-items:center}
+.addrow input,.subadd input{flex:1;min-width:0;font-size:16px;background:#0f171f;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);outline:none}
+.addrow input:focus,.subadd input:focus{border-color:#927d52}
+.pbar{height:4px;border-radius:4px;background:#0f171f;margin:14px 2px 12px;overflow:hidden}.pbar[hidden]{display:none}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b99a62,#f0d7a1);border-radius:4px;transition:width .35s ease}
+.tasklist{margin-top:12px}.tasklist .empty{padding:20px 14px}
+.pbar:not([hidden])+.tasklist{margin-top:0}
+.task{background:#16212b;border:1px solid var(--line);border-radius:15px;padding:8px 10px 10px 6px;margin-bottom:9px}
+.task:last-child{margin-bottom:0}
+.task-head{display:flex;align-items:center;gap:4px}
+.task-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+.task.done .task-title{color:var(--muted);text-decoration:line-through;text-decoration-color:#927d52}
+.task-count{font-size:10px;font-weight:700;color:var(--gold2);background:#302d26;border:1px solid #927d52;padding:4px 7px;border-radius:8px;margin:0 6px;font-variant-numeric:tabular-nums}
+.chkwrap{display:grid;place-items:center;width:38px;height:38px;flex:none;cursor:pointer}.chkwrap.sm{width:34px;height:34px}
+.chk{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0;border-radius:7px;border:1.5px solid #5a6b78;background:#0f171f;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.sm .chk{width:19px;height:19px;border-radius:6px}
+.chk:active{transform:scale(.88)}
+.chk:checked{background:linear-gradient(135deg,#e0c58e,#b99a62);border-color:#b99a62}
+.chk:checked::after{content:"";width:5px;height:10px;border:solid #18212a;border-width:0 2.2px 2.2px 0;transform:translateY(-1px) rotate(45deg)}
+.sm .chk:checked::after{width:4px;height:8px}
+.chk:indeterminate{border-color:#b99a62}.chk:indeterminate::after{content:"";width:10px;height:2px;border-radius:2px;background:var(--gold)}
+.chk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.subs{list-style:none;margin:0 0 4px 22px;padding:0 0 0 12px;border-left:1px solid var(--line)}
+.sub{display:flex;align-items:center;gap:2px;font-size:13px;color:#cfd8de}
+.sub span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35;padding:5px 0}
+.sub.done span{color:var(--muted);text-decoration:line-through;text-decoration-color:#6c5f45}
+.mini{width:30px;height:30px;border:0;background:transparent;color:#6f808c;font-size:18px;line-height:1;border-radius:9px;flex:none}
+.mini:hover,.mini:focus-visible{color:#e9a29a;background:#342322;outline:none}
+.subadd{margin:4px 0 0 40px}.subadd .iconbtn{width:36px;height:36px}
 @media(max-width:430px){
   .app{padding:16px 13px 24px}
   .title-line.moja{font-size:24px}
@@ -104,7 +140,27 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 <div class="app">
 <header>
   <div class="brand">
-    <div class="mark" id="mark" title="Моја Датотека" aria-label="Моја Датотека"><span class="mark-chars" id="markChars" aria-hidden="true"><i>М</i><i>Д</i><i></i></span></div>
+    <div class="mark" id="mark" role="img" aria-label="Моја Датотека">
+      <svg viewBox="0 0 72 72" aria-hidden="true">
+        <defs>
+          <g id="rows" stroke="currentColor" fill="currentColor">
+            <circle cx="9" cy="10" r="1.9" stroke="none"/><path d="M15 10H54" fill="none" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="9" cy="18.5" r="1.9" stroke="none"/><path d="M15 18.5H44" fill="none" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="9" cy="27" r="1.9" stroke="none"/><path d="M15 27H50" fill="none" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="9" cy="35.5" r="1.9" stroke="none"/><path d="M15 35.5H38" fill="none" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="9" cy="44" r="1.9" stroke="none"/><path d="M15 44H47" fill="none" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <clipPath id="lensClip"><circle id="clipC" cx="31" cy="28" r="12"/></clipPath>
+          <mask id="lensHole" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72"><rect width="72" height="72" fill="#fff"/><circle id="holeC" cx="31" cy="28" r="12" fill="#000"/></mask>
+        </defs>
+        <g class="rows-base" mask="url(#lensHole)"><use href="#rows"/></g>
+        <circle id="glass" class="glass" cx="31" cy="28" r="12"/>
+        <g clip-path="url(#lensClip)"><g id="mag" class="rows-mag"><use href="#rows"/></g></g>
+        <line id="handle" class="handle" x1="40" y1="36" x2="48" y2="44"/>
+        <circle id="ring" class="ring" cx="31" cy="28" r="12"/>
+        <path id="shine" class="shine" d=""/>
+      </svg>
+    </div>
     <div class="brand-text">
       <small>PERSONAL ORGANIZER</small>
       <div class="title-wrap">
@@ -126,6 +182,24 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 
 <section class="page active" id="home">
   <div class="section-head">
+    <div><p class="eyebrow">Планирање</p><h3>Задачи на денот</h3></div>
+    <span class="subtle" id="taskProgress"></span>
+  </div>
+  <div class="panel tasks">
+    <div class="daynav">
+      <button class="iconbtn" id="dayPrev" type="button" title="Претходен ден" aria-label="Претходен ден"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="daylabel" id="dayLabel" type="button" title="Врати на денес"></button>
+      <button class="iconbtn" id="dayNext" type="button" title="Следен ден" aria-label="Следен ден"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <form class="addrow" id="taskForm" autocomplete="off">
+      <input type="text" id="taskInput" maxlength="120" placeholder="Нова задача за денот" aria-label="Нова задача" enterkeyhint="done">
+      <button class="primary add" type="submit" title="Додај задача" aria-label="Додај задача"><span data-ico="plus"></span></button>
+    </form>
+    <div class="pbar" id="taskBarWrap" hidden><i id="taskBar"></i></div>
+    <div id="taskList" class="tasklist"></div>
+  </div>
+
+  <div class="section-head" style="margin-top:26px">
     <div>
       <p class="eyebrow">Рокови</p>
       <h3>Следни истекувања</h3>
@@ -221,43 +295,34 @@ updateClock();
 setInterval(updateClock,1000);
 
 // Title animation trigger
-// Квадрат: броеви и букви што се менуваат (декодирање) – се смируваат на збор, па повторно се мешаат
+// Лупа што зумира над список: кругот расте и се намалува, а внатре списокот е вистински зголемен
 (function(){
-  const box=$('markChars'),cells=[...box.children];
-  const pool='0123456789АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШ';
-  const words=['МД','26','ДОК','12','АВТО','07','№1','СЕРВИС','31','РОК'];
+  const g=id=>document.getElementById(id);
+  const clipC=g('clipC'),holeC=g('holeC'),glass=g('glass'),ring=g('ring'),mag=g('mag'),handle=g('handle'),shine=g('shine');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let wi=0;
-  function setWord(w){const ch=[...w];box.classList.toggle('long',ch.length>3);
-    while(box.children.length<ch.length){box.appendChild(document.createElement('i'))}
-    return ch}
-  function show(w){const ch=setWord(w),all=[...box.children];all.forEach((c,i)=>{c.textContent=ch[i]||'';c.classList.remove('scr')})}
-  if(reduce){show('МД');return}
-  function run(){
-    wi=(wi+1)%words.length;const target=[...words[wi]];const all=setWord(words[wi])&&[...box.children];
-    box.classList.toggle('long',target.length>3);
-    const n=Math.max(target.length,all.filter(c=>c.textContent).length);
-    let tick=0;const total=14;
-    const iv=setInterval(()=>{
-      tick++;
-      all.forEach((c,i)=>{
-        if(i>=target.length){c.textContent='';return}
-        const settleAt=8+i*2;
-        if(tick>=settleAt){c.textContent=target[i];c.classList.remove('scr')}
-        else{c.textContent=pool[Math.floor(Math.random()*pool.length)];c.classList.add('scr')}
-      });
-      if(tick>=total+target.length*2){clearInterval(iv);setTimeout(run,1700)}
-    },70);
+  const TAU=Math.PI*2,D=Math.SQRT1_2;
+  function frame(t){
+    const z=(1-Math.cos(TAU*t/3.6))/2;            // 0..1 – зумирање внатре/надвор
+    const r=11+6*z,k=1.6+.7*z;                    // радиус на лупата и степен на зголемување
+    const cx=26+9*Math.sin(TAU*t/8.4),cy=27+9*Math.sin(TAU*t/6.2+.9);
+    [clipC,holeC,glass,ring].forEach(e=>{e.setAttribute('cx',cx.toFixed(2));e.setAttribute('cy',cy.toFixed(2));e.setAttribute('r',r.toFixed(2))});
+    mag.setAttribute('transform',`translate(${cx.toFixed(2)} ${cy.toFixed(2)}) scale(${k.toFixed(3)}) translate(${(-cx).toFixed(2)} ${(-cy).toFixed(2)})`);
+    handle.setAttribute('x1',(cx+D*r).toFixed(2));handle.setAttribute('y1',(cy+D*r).toFixed(2));
+    handle.setAttribute('x2',(cx+D*(r+10)).toFixed(2));handle.setAttribute('y2',(cy+D*(r+10)).toFixed(2));
+    const a1=200*Math.PI/180,a2=250*Math.PI/180,q=r*.68;
+    shine.setAttribute('d',`M${(cx+q*Math.cos(a1)).toFixed(2)} ${(cy+q*Math.sin(a1)).toFixed(2)}A${q.toFixed(2)} ${q.toFixed(2)} 0 0 1 ${(cx+q*Math.cos(a2)).toFixed(2)} ${(cy+q*Math.sin(a2)).toFixed(2)}`);
   }
-  show('МД');setTimeout(run,1800);
+  if(reduce){frame(1.8);return}
+  let t0=null;
+  (function loop(ts){if(t0===null)t0=ts;frame((ts-t0)/1000);requestAnimationFrame(loop)})(performance.now());
 })();
 function runTitleAnimation(){
   const pen=$('pencil'),brand=document.querySelector('.brand'),wrap=document.querySelector('.title-wrap'),mark=$('mark'),ul=$('underline');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const R=(el)=>el.getBoundingClientRect();
   const B=()=>R(brand);
-  // Крајна позиција: значка на долниот десен агол на иконата
-  const parkPose=()=>{const m=R(mark),b=B();return `translate(${m.right-b.left-3-13}px,${m.bottom-b.top-3-13}px) rotate(0deg) scale(1)`};
+  // Крајна позиција: значка долу-лево под списокот (десно е дршката на лупата)
+  const parkPose=()=>{const m=R(mark),b=B();return `translate(${m.left-b.left+11-13}px,${m.bottom-b.top-9-13}px) rotate(0deg) scale(1)`};
   const park=()=>{pen.style.transform=parkPose();pen.classList.add('parked')};
   if(reduce||!pen.animate){ul.classList.add('draw');park();addEventListener('resize',park);return}
   // молив: врвот е долу-лево во иконата (2.5,21.5 од 24) → поза според врвот
@@ -300,7 +365,7 @@ function runTitleAnimation(){
 (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>requestAnimationFrame(runTitleAnimation));
 
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const save=()=>{localStorage.setItem('mf_docs',JSON.stringify(docs));localStorage.setItem('mf_tasks',JSON.stringify(tasks));localStorage.setItem('mf_services',JSON.stringify(services));localStorage.setItem('mf_vehicle',JSON.stringify(vehicle))};
+const save=()=>{localStorage.setItem('mf_docs',JSON.stringify(docs));localStorage.setItem('mf_tasks',JSON.stringify(tasks));localStorage.setItem('mf_services',JSON.stringify(services));localStorage.setItem('mf_vehicle',JSON.stringify(vehicle));const dl={};for(const k in daily)if(daily[k].length)dl[k]=daily[k];localStorage.setItem('mf_daily',JSON.stringify(dl))};
 let docs=load('mf_docs',[]),tasks=load('mf_tasks',[]),services=load('mf_services',[]);
 let vehicle=load('mf_vehicle',{make:'Hyundai',model:'ix35',engine:'1.7 CRDi',year:'2012',plate:'',km:'241000'});
 let group='personal',editing=null;
@@ -328,7 +393,79 @@ function dueLabel(d){
 }
 function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 
-function render(){renderHome();renderDocs();renderCar()}
+function render(){renderTasks();renderHome();renderDocs();renderCar()}
+
+/* ===== Задачи на денот: задачи со под-точки за штиклирање, по ден ===== */
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let daily=load('mf_daily',{}),dayOffset=0;
+function viewDate(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+dayOffset);return d}
+function dayTasks(){const k=dayKey(viewDate());return daily[k]||(daily[k]=[])}
+function taskStats(list){let t=0,d=0;list.forEach(x=>{const s=x.subs||[];if(s.length){t+=s.length;d+=s.filter(y=>y.done).length}else{t++;if(x.done)d++}});return{t,d}}
+function taskHTML(x){
+  const subs=x.subs||[],has=subs.length>0,dn=subs.filter(s=>s.done).length;
+  const all=has?dn===subs.length:!!x.done,part=has&&dn>0&&dn<subs.length;
+  return `<div class="task${all?' done':''}" data-tid="${x.id}">
+    <div class="task-head">
+      <label class="chkwrap"><input type="checkbox" class="chk" data-act="task" ${all?'checked':''} ${part?'data-indet="1"':''} aria-label="Заврши задача"></label>
+      <span class="task-title">${esc(x.title)}</span>
+      ${has?`<span class="task-count">${dn}/${subs.length}</span>`:''}
+      <button class="iconbtn del" type="button" data-act="delTask" title="Избриши задача" aria-label="Избриши задача">${TRASH}</button>
+    </div>
+    ${has?`<ul class="subs">${subs.map(s=>`<li class="sub${s.done?' done':''}" data-sid="${s.id}"><label class="chkwrap sm"><input type="checkbox" class="chk" data-act="sub" ${s.done?'checked':''} aria-label="Штиклирај точка"></label><span>${esc(s.text)}</span><button class="mini" type="button" data-act="delSub" aria-label="Избриши точка">×</button></li>`).join('')}</ul>`:''}
+    <form class="subadd" data-act="addSub" autocomplete="off"><input type="text" maxlength="120" placeholder="Додај точка" aria-label="Нова точка" enterkeyhint="done"><button class="iconbtn" type="submit" title="Додај точка" aria-label="Додај точка">${PLUS}</button></form>
+  </div>`;
+}
+function renderTasks(focus){
+  const list=dayTasks(),st=taskStats(list),vd=viewDate();
+  const rel={'-1':'Вчера','0':'Денес','1':'Утре'}[dayOffset];
+  const wd=vd.toLocaleDateString('mk-MK',{weekday:'long'});
+  $('dayLabel').innerHTML=`<b>${rel||wd}</b><span>${rel?wd+', ':''}${vd.toLocaleDateString('mk-MK',{day:'numeric',month:'long',year:'numeric'})}</span>`;
+  $('taskProgress').textContent=st.t?`${st.d} од ${st.t} готови`:'';
+  $('taskBar').style.width=(st.t?st.d/st.t*100:0)+'%';
+  $('taskBarWrap').hidden=!st.t;
+  $('taskList').innerHTML=list.length?list.map(taskHTML).join(''):'<div class="empty">Нема задачи за овој ден.</div>';
+  $('taskList').querySelectorAll('[data-indet]').forEach(i=>i.indeterminate=true);
+  if(focus){const el=document.querySelector(focus);if(el)el.focus()}
+}
+(function(){
+  const L=$('taskList');
+  const find=e=>{const t=e.target.closest('.task');if(!t)return{};const x=dayTasks().find(y=>y.id===t.dataset.tid);const s=e.target.closest('.sub');return{x,s:s&&x?(x.subs||[]).find(y=>y.id===s.dataset.sid):null}};
+  L.addEventListener('change',e=>{
+    const a=e.target.dataset.act,{x,s}=find(e);if(!x)return;
+    if(a==='task'){if(x.subs&&x.subs.length)x.subs.forEach(y=>y.done=e.target.checked);else x.done=e.target.checked}
+    else if(a==='sub'&&s)s.done=e.target.checked;
+    else return;
+    save();renderTasks();
+  });
+  L.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-act]');if(!b)return;
+    const {x,s}=find(e);if(!x)return;
+    if(b.dataset.act==='delTask'){
+      if(x.subs&&x.subs.length&&!confirm('Да се избрише задачата со сите точки?'))return;
+      const k=dayKey(viewDate());daily[k]=daily[k].filter(y=>y!==x);
+    }else if(b.dataset.act==='delSub'&&s){x.subs=x.subs.filter(y=>y!==s)}
+    else return;
+    save();renderTasks();
+  });
+  L.addEventListener('submit',e=>{
+    e.preventDefault();
+    const {x}=find(e);if(!x)return;
+    const inp=e.target.querySelector('input'),text=inp.value.trim();if(!text)return;
+    (x.subs=x.subs||[]).push({id:uid(),text,done:false});x.done=false;
+    save();renderTasks(`[data-tid="${x.id}"] .subadd input`);
+  });
+  $('taskForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const title=$('taskInput').value.trim();if(!title)return;
+    dayTasks().push({id:uid(),title,done:false,subs:[]});
+    $('taskInput').value='';save();renderTasks('#taskInput');
+  });
+  $('dayPrev').onclick=()=>{dayOffset--;renderTasks()};
+  $('dayNext').onclick=()=>{dayOffset++;renderTasks()};
+  $('dayLabel').onclick=()=>{dayOffset=0;renderTasks()};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dayOffset===0&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#taskList, #taskForm')))renderTasks()});
+})();
 
 function renderHome(){
   let entries=[
