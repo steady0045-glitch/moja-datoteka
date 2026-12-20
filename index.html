@@ -128,6 +128,17 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 .mini{width:30px;height:30px;border:0;background:transparent;color:#6f808c;font-size:18px;line-height:1;border-radius:9px;flex:none}
 .mini:hover,.mini:focus-visible{color:#e9a29a;background:#342322;outline:none}
 .subadd{margin:4px 0 0 40px}.subadd .iconbtn{width:36px;height:36px}
+/* Слеан изглед: без заокружени панели и картички, редови одвоени со тенка линија */
+.panel,.panel.tasks{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+.list{gap:0}
+.item{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 2px}
+.list .item:last-child,#docList .item:last-child{border-bottom:0}
+#docList .item{margin-bottom:0!important}
+.task{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0 10px;margin-bottom:0}
+.task:last-child{border-bottom:0}
+.tasklist .empty,.empty{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+.pbar{margin:14px 0 4px}
+
 @media(max-width:430px){
   .app{padding:16px 13px 24px}
   .title-line.moja{font-size:24px}
