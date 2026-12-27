@@ -96,9 +96,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
 .docgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* Задачи на денот */
 .tasks{padding:14px}
-.daynav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.daylabel{flex:1;background:none;border:0;color:var(--text);display:grid;gap:2px;padding:4px;border-radius:10px;text-align:center}
-.daylabel b{font-size:14px;font-weight:600;text-transform:capitalize}.daylabel span{font-size:11px;color:var(--muted)}
 .addrow,.subadd{display:flex;gap:8px;align-items:center}
 .addrow input,.subadd input{flex:1;min-width:0;font-size:16px;background:#0f171f;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);outline:none}
 .addrow input:focus,.subadd input:focus{border-color:#927d52}
@@ -197,13 +194,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:9px
     <span class="subtle" id="taskProgress"></span>
   </div>
   <div class="panel tasks">
-    <div class="daynav">
-      <button class="iconbtn" id="dayPrev" type="button" title="Претходен ден" aria-label="Претходен ден"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-      <button class="daylabel" id="dayLabel" type="button" title="Врати на денес"></button>
-      <button class="iconbtn" id="dayNext" type="button" title="Следен ден" aria-label="Следен ден"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-    </div>
     <form class="addrow" id="taskForm" autocomplete="off">
-      <input type="text" id="taskInput" maxlength="120" placeholder="Нова задача за денот" aria-label="Нова задача" enterkeyhint="done">
+      <input type="text" id="taskInput" maxlength="120" placeholder="Нова задача" aria-label="Нова задача" enterkeyhint="done">
       <button class="primary add" type="submit" title="Додај задача" aria-label="Додај задача"><span data-ico="plus"></span></button>
     </form>
     <div class="pbar" id="taskBarWrap" hidden><i id="taskBar"></i></div>
@@ -376,7 +368,7 @@ function runTitleAnimation(){
 (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>requestAnimationFrame(runTitleAnimation));
 
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const save=()=>{localStorage.setItem('mf_docs',JSON.stringify(docs));localStorage.setItem('mf_tasks',JSON.stringify(tasks));localStorage.setItem('mf_services',JSON.stringify(services));localStorage.setItem('mf_vehicle',JSON.stringify(vehicle));const dl={};for(const k in daily)if(daily[k].length)dl[k]=daily[k];localStorage.setItem('mf_daily',JSON.stringify(dl))};
+const save=()=>{localStorage.setItem('mf_docs',JSON.stringify(docs));localStorage.setItem('mf_tasks',JSON.stringify(tasks));localStorage.setItem('mf_services',JSON.stringify(services));localStorage.setItem('mf_vehicle',JSON.stringify(vehicle));localStorage.setItem('mf_todo',JSON.stringify(todo))};
 let docs=load('mf_docs',[]),tasks=load('mf_tasks',[]),services=load('mf_services',[]);
 let vehicle=load('mf_vehicle',{make:'Hyundai',model:'ix35',engine:'1.7 CRDi',year:'2012',plate:'',km:'241000'});
 let group='personal',editing=null;
@@ -409,9 +401,26 @@ function render(){renderTasks();renderHome();renderDocs();renderCar()}
 /* ===== Задачи на денот: задачи со под-точки за штиклирање, по ден ===== */
 const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
 const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-let daily=load('mf_daily',{}),dayOffset=0;
-function viewDate(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+dayOffset);return d}
-function dayTasks(){const k=dayKey(viewDate());return daily[k]||(daily[k]=[])}
+const isDone=x=>x.subs&&x.subs.length?x.subs.every(s=>s.done):!!x.done;
+/* Постарите верзии чуваа задачи по датум (mf_daily): незавршените и денешните се пренесуваат еднаш */
+function loadTodo(){
+  const saved=load('mf_todo',null);if(saved)return saved;
+  const old=load('mf_daily',{}),today=dayKey(new Date()),out=[];
+  Object.keys(old).sort().forEach(k=>old[k].forEach(x=>{if(k===today||!isDone(x))out.push(x)}));
+  return out;
+}
+let todo=loadTodo(),shownDay=dayKey(new Date());
+/* Незавршените остануваат; штиклираните се гледаат до крајот на денот, потоа се тргаат */
+function tidyTasks(){
+  const today=dayKey(new Date());let changed=false;
+  todo.forEach(x=>{
+    if(isDone(x)){if(!x.doneAt){x.doneAt=today;changed=true}}
+    else if(x.doneAt){delete x.doneAt;changed=true}
+  });
+  const n=todo.length;todo=todo.filter(x=>!x.doneAt||x.doneAt===today);
+  shownDay=today;
+  if(changed||todo.length!==n)save();
+}
 function taskStats(list){let t=0,d=0;list.forEach(x=>{const s=x.subs||[];if(s.length){t+=s.length;d+=s.filter(y=>y.done).length}else{t++;if(x.done)d++}});return{t,d}}
 function taskHTML(x){
   const subs=x.subs||[],has=subs.length>0,dn=subs.filter(s=>s.done).length;
@@ -428,20 +437,18 @@ function taskHTML(x){
   </div>`;
 }
 function renderTasks(focus){
-  const list=dayTasks(),st=taskStats(list),vd=viewDate();
-  const rel={'-1':'Вчера','0':'Денес','1':'Утре'}[dayOffset];
-  const wd=vd.toLocaleDateString('mk-MK',{weekday:'long'});
-  $('dayLabel').innerHTML=`<b>${rel||wd}</b><span>${rel?wd+', ':''}${vd.toLocaleDateString('mk-MK',{day:'numeric',month:'long',year:'numeric'})}</span>`;
+  tidyTasks();
+  const list=todo,st=taskStats(list);
   $('taskProgress').textContent=st.t?`${st.d} од ${st.t} готови`:'';
   $('taskBar').style.width=(st.t?st.d/st.t*100:0)+'%';
   $('taskBarWrap').hidden=!st.t;
-  $('taskList').innerHTML=list.length?list.map(taskHTML).join(''):'<div class="empty">Нема задачи за овој ден.</div>';
+  $('taskList').innerHTML=list.length?list.map(taskHTML).join(''):'<div class="empty">Нема задачи. Внесете нова со ＋.</div>';
   $('taskList').querySelectorAll('[data-indet]').forEach(i=>i.indeterminate=true);
   if(focus){const el=document.querySelector(focus);if(el)el.focus()}
 }
 (function(){
   const L=$('taskList');
-  const find=e=>{const t=e.target.closest('.task');if(!t)return{};const x=dayTasks().find(y=>y.id===t.dataset.tid);const s=e.target.closest('.sub');return{x,s:s&&x?(x.subs||[]).find(y=>y.id===s.dataset.sid):null}};
+  const find=e=>{const t=e.target.closest('.task');if(!t)return{};const x=todo.find(y=>y.id===t.dataset.tid);const s=e.target.closest('.sub');return{x,s:s&&x?(x.subs||[]).find(y=>y.id===s.dataset.sid):null}};
   L.addEventListener('change',e=>{
     const a=e.target.dataset.act,{x,s}=find(e);if(!x)return;
     if(a==='task'){if(x.subs&&x.subs.length)x.subs.forEach(y=>y.done=e.target.checked);else x.done=e.target.checked}
@@ -454,7 +461,7 @@ function renderTasks(focus){
     const {x,s}=find(e);if(!x)return;
     if(b.dataset.act==='delTask'){
       if(x.subs&&x.subs.length&&!confirm('Да се избрише задачата со сите точки?'))return;
-      const k=dayKey(viewDate());daily[k]=daily[k].filter(y=>y!==x);
+      todo=todo.filter(y=>y!==x);
     }else if(b.dataset.act==='delSub'&&s){x.subs=x.subs.filter(y=>y!==s)}
     else return;
     save();renderTasks();
@@ -469,13 +476,12 @@ function renderTasks(focus){
   $('taskForm').addEventListener('submit',e=>{
     e.preventDefault();
     const title=$('taskInput').value.trim();if(!title)return;
-    dayTasks().push({id:uid(),title,done:false,subs:[]});
+    todo.push({id:uid(),title,done:false,subs:[]});
     $('taskInput').value='';save();renderTasks('#taskInput');
   });
-  $('dayPrev').onclick=()=>{dayOffset--;renderTasks()};
-  $('dayNext').onclick=()=>{dayOffset++;renderTasks()};
-  $('dayLabel').onclick=()=>{dayOffset=0;renderTasks()};
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dayOffset===0&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#taskList, #taskForm')))renderTasks()});
+  const newDay=()=>{if(!document.hidden&&dayKey(new Date())!==shownDay&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#taskList, #taskForm')))renderTasks()};
+  document.addEventListener('visibilitychange',newDay);
+  setInterval(newDay,60000);
 })();
 
 function renderHome(){
